@@ -14,20 +14,17 @@ import Data.Array.IArray (array)
 import Data.Array.IO.Internals qualified as AB
 import Data.Data (Data)
 import Data.Foldable (toList)
-import Data.List (sortOn)
 import Data.Map (Map, findWithDefault, fromList, keys)
 import Data.MemoTrie
-import Data.Ord (Down (Down))
 import Data.Set (Set)
 import Data.Set qualified as Set
-import Data.Vector.Internal.Check (HasCallStack)
 import GHC.Base (Int (I#), indexIntArray#, readIntArray#, writeIntArray#, (*#), (+#))
 import GHC.Generics (Generic)
 import GHC.Ix (Ix (..), indexError)
 import GHC.ST (ST (ST))
 
 -- | (Row, Column)
-data Coord = C !Int !Int
+data Coord = C {x, y :: !Int}
     deriving (Read, Ord, Eq, Generic, Data)
 
 zipCoord :: (Int -> Int -> Int) -> Coord -> Coord -> Coord

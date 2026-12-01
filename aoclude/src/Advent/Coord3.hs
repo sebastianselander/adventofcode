@@ -18,7 +18,7 @@ import GHC.Generics (Generic)
 import GHC.Ix (Ix (inRange, range, unsafeIndex, unsafeRangeSize))
 
 -- | Three-dimensional coordinate: x, y, z
-data Coord3 = C3 !Int !Int !Int
+data Coord3 = C3 {x,y,z :: !Int }
     deriving (Eq, Ord, Show, Generic, Data)
 
 -- | Alias for @0, 0, 0@
