@@ -2,12 +2,14 @@
 
 module Main where
 
-import Advent.Format (format, format', intro)
-import Advent.Prelude
+import Advent.Format (format, intro)
+import Data.List (group, sort, sortOn)
 
 intro
 
 main :: IO ()
 main = do
     s <- [format|2026 1 (%u%n)*|]
-    undefined
+    let xs = sortOn length $ group $ sort s
+    print $ product $ map head $ take 3 $ reverse xs
+    print $ product $ map head $ take 3 xs
