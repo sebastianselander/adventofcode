@@ -24,7 +24,7 @@ import GHC.Ix (Ix (..), indexError)
 import GHC.ST (ST (ST))
 
 -- | (Row, Column)
-data Coord = C {x, y :: !Int}
+data Coord = C {y, x :: !Int}
     deriving (Read, Ord, Eq, Generic, Data)
 
 zipCoord :: (Int -> Int -> Int) -> Coord -> Coord -> Coord
