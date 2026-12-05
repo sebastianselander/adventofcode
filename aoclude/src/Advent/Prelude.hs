@@ -27,7 +27,7 @@ import Data.Set qualified as Set
 import GHC.Arr qualified as GA
 import GHC.Stack (HasCallStack)
 
-todo :: HasCallStack => a 
+todo :: (HasCallStack) => a
 todo = error "TODO: Not yet implemented"
 
 {- | Bottom if the list does not contain both elements
@@ -145,6 +145,11 @@ times :: Int -> (a -> a) -> a -> a
 times n f !x
     | n <= 0 = x
     | otherwise = times (n - 1) f (f x)
+
+timesScan :: Int -> (a -> a) -> a -> [a]
+timesScan n f !x
+    | n <= 0 = [x]
+    | otherwise = let x' = f x in x' : timesScan (n - 1) f x'
 
 opPairs :: (a -> b -> c) -> (a, a) -> (b, b) -> (c, c)
 opPairs f (a, aa) (b, bb) = (f a b, f aa bb)
