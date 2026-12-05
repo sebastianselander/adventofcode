@@ -213,8 +213,5 @@ executable 2026-03
   main-is: 2026/03.hs
 
 executable 2026-04
-  import:        day, extensions
-  main-is:       2026/04.hs
-  build-depends:
-    , dlist
-    , MemoTrie
+  import:  day, extensions
+  main-is: 2026/04.hs
