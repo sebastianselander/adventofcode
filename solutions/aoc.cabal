@@ -219,3 +219,7 @@ executable 2026-04
 executable 2026-05
   import:  day, extensions
   main-is: 2026/05.hs
+
+executable 2026-06
+  import:  day, extensions
+  main-is: 2026/06.hs
