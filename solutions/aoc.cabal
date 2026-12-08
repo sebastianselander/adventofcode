@@ -228,3 +228,8 @@ executable 2026-07
   import:        day, extensions
   main-is:       2026/07.hs
   build-depends: sbv
+
+executable 2026-08
+  import:        day, extensions
+  main-is:       2026/08.hs
+  build-depends: vector
