@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8"/>
+<title>Day 9 - Advent of Code 2026</title>
+<link rel="stylesheet" type="text/css" href="/static/style.css?32"/>
+<link rel="stylesheet alternate" type="text/css" href="/static/highcontrast.css?2" title="High Contrast"/>
+<link rel="shortcut icon" href="/favicon.png"/>
+<script>window.addEventListener('click', function(e,s,r){if(e.target.nodeName==='CODE'&&e.detail===3){s=window.getSelection();s.removeAllRanges();r=document.createRange();r.selectNodeContents(e.target);s.addRange(r);}});</script>
+</head><!--
+
+
+
+
+Oh, hello!  Funny seeing you here.
+
+I appreciate your enthusiasm, but you aren't going to find much down here.
+There certainly aren't clues to any of the puzzles.  The best surprises don't
+even appear in the source until you unlock them for real.
+
+Please be careful with automated requests; I'm not a massive company, and I can
+only take so much traffic.  Please be considerate so that everyone gets to play.
+
+If you're curious about how Advent of Code works, it's running on some custom
+Perl code. Other than a few integrations (auth, analytics, social media), I
+built the whole thing myself, including the design, animations, prose, and all
+of the puzzles.
+
+The puzzles are most of the work; preparing a new calendar and a new set of
+puzzles takes all of my free time for months every year. A lot of effort went
+into building this thing - I hope you're enjoying playing it as much as I
+enjoyed making it for you!
+
+If you'd like to hang out, I'm @was.tl on Bluesky and @ericwastl@hachyderm.io
+on Mastodon.
+
+- Eric Wastl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-->
+<body>
+<header><div><h1 class="title-global"><a href="/">Advent of Code</a></h1><nav><ul><li><a href="/2026/about">[About]</a></li><li><a href="/2026/events">[Events]</a></li><li><a href="/2026/shop">[Shop]</a></li><li><a href="/2026/auth/login">[Log In]</a></li></ul></nav></div><div><h1 class="title-event">&nbsp;&nbsp;&nbsp;<span class="title-event-wrap">var y=</span><a href="/2026">2026</a><span class="title-event-wrap">;</span></h1><nav><ul><li><a href="/2026">[Calendar]</a></li><li><a href="/2026/support">[AoC++]</a></li><li><a href="/2026/sponsors">[Sponsors]</a></li><li><a href="/2026/leaderboard/private">[Leaderboards]</a></li><li><a href="/2026/stats">[Stats]</a></li></ul></nav></div></header>
+
+<div id="sidebar">
+<div id="sponsor"><div class="quiet">Our <a href="/2026/sponsors">sponsors</a> help make Advent of Code possible:</div><div class="sponsor"><a href="/2026/sponsors/redirect?url=https%3A%2F%2Fwww%2Eboot%2Edev%3Fpromo%3DADVENTOFCODE" target="_blank" onclick="if(ga)ga('send','event','sponsor','sidebar',this.href);" rel="noopener">Boot.dev</a> - Escape tutorial hell by writing a ton of code. Master backend development and DevOps from start to finish on Boot.dev: the most addictive way to learn to code.</div></div>
+</div><!--/sidebar-->
+
+<main>
+<article class="day-desc"><h2>--- Day 9: Peaceful Parlor ---</h2><p>The Elves don't actually need a shipment of anything from this <a href="https://en.wikipedia.org/wiki/Ice_cream_parlor" target="_blank">ice cream parlor</a>. They just wanted to stop for <em>ice cream</em>.</p>
+<p>You all head inside and start to order when the staff there politely inform you that their <a href="https://en.wikipedia.org/wiki/Soft_serve" target="_blank">soft serve machine</a> is currently broken. Seeing the look of dismay on the Elves' faces, you sigh and ask for a screwdriver.</p>
+<p>The inside of the machine is a tangled mess of wires. You locate the <a href="https://en.wikipedia.org/wiki/Printed_circuit_board" target="_blank">mainboard</a> and discover that something has damaged most of the traces! The side with all the components seems fine, so you make a quick sketch of the damaged side (your puzzle input).</p>
+<p>The mainboard uses an unusual design; everything is aligned to a grid. Each position on the grid contains one of the following tiles:</p>
+<ul>
+<li><code>#</code> is an <em>obstruction</em>; no traces can pass through this tile.</li>
+<li><code>.</code> is a <em>damaged trace</em>. A trace clearly was supposed to be here, but you can't tell what shape it needs to be.</li>
+<li><code>|</code> is a <em>vertical trace</em>. It connects to the tiles above and below it.</li>
+<li><code>-</code> is a <em>horizontal trace</em>. It connects to its left and right.</li>
+<li>The last four types of tiles are all <em>corner-shaped traces</em>:
+<ul>
+<li><code>F</code> connects to the tile <em>below</em> it and the tile to the <em>right</em>.</li>
+<li><code>7</code> connects to the tile <em>below</em> it and the tile to the <em>left</em>.</li>
+<li><code>L</code> connects to the tile <em>above</em> it and the tile to the <em>right</em>.</li>
+<li><code>J</code> connects to the tile <em>above</em> it and the tile to the <em>left</em>.</li>
+</ul></li>
+</ul>
+<p>Every tile on this side of the mainboard is supposed to be either an obstruction or a trace; you just need to figure out what the damaged traces are supposed to be. Fortunately, if you can figure out the traces, the ice cream parlor <span title="The parlor doubles as a makerspace.">has a PCB printer</span> you can use to make a replacement mainboard.</p>
+<p>You aren't sure why, but on this side of the mainboard, traces always seem to connect in <em>exactly two directions</em>. (There are no T-shaped junctions, for example.) With that knowledge, you should be able to work out what some of the damaged traces must be!</p>
+<p>For example:</p>
+<pre><code>...#..
+......
+F...F.
+L..7..
+......
+...#..
+</code></pre>
+<p>This mainboard has many damaged traces, but there are a few damaged traces that could only possibly be a single shape. For instance, the top left corner must be an <code>F</code> shape, since there is no trace above it or to its left:</p>
+<pre><code><em>F</em>..#..
+......
+F...F.
+L..7..
+......
+...#..
+</code></pre>
+<p>Similarly, the damaged trace just left of the topmost obstruction must be a <code>7</code> shape, since it can't connect to anything above it, nor can it connect to an obstruction:</p>
+<pre><code>F.<em>7</em>#..
+......
+F...F.
+L..7..
+......
+...#..
+</code></pre>
+<p>Now, there is enough information to deduce the shape of the trace between those two: it must be a <code>-</code> shape, since there are already two adjacent traces connecting to it:</p>
+<pre><code>F<em>-</em>7#..
+......
+F...F.
+L..7..
+......
+...#..
+</code></pre>
+<p>Continuing in this way, deduce the shape of as many of the damaged traces as you can. In this example, you would end up with this:</p>
+<pre><code>F-7#F7
+L.....
+F..JF.
+L..7..
+F.....
+L-J#LJ
+</code></pre>
+<p>The Elves are worried about how long the new mainboard will take to print. Each trace requires a different number of microseconds to print:</p>
+<ul>
+<li><code>|</code> takes <code>2</code> microseconds to print.
+<li><code>-</code> takes <code>3</code> microseconds to print.
+<li><code>F</code> takes <code>5</code> microseconds to print.
+<li><code>7</code> takes <code>7</code> microseconds to print.
+<li><code>L</code> takes <code>11</code> microseconds to print.
+<li><code>J</code> takes <code>13</code> microseconds to print.
+</ul>
+<p>However, these are only the <em>base</em> print times; to find the actual print time of a tile, you need to multiply the base print time by the tile's <em>position factor</em>. The position factor starts at <code>1</code>; it goes up by <code>1</code> for each tile between this tile and the top edge of the board, and it goes up by <code>1000</code> for each tile between this tile and the left edge of the board.</p>
+<p>So, the print time of a tile in the top-left corner would be multiplied by a position factor of <code>1</code> (1 + 0 + 0), whereas the print time of a tile in the bottom-right corner of a board which is 26 tiles tall and 3 tiles wide would be multiplied by a position factor of <code>2026</code> (1 + 25 + 2000). (If that bottom-right tile were a <code>J</code> shape, it would take a total of <code>26338</code> microseconds (13 * 2026) to print that one trace.)</p>
+<p>You can estimate how long the new mainboard will take to print by adding up the print time of all of the traces you know about so far. (Don't add any time for obstructions or for damaged traces that you can't deduce the shape of.) In the above example, <em>counting the undamaged traces and the traces that you can deduce must be a specific shape</em>, the total print time would be <code><em>290521</em></code> microseconds.</p>
+<p>This tiny mainboard would take <code><em>50104</em></code> microseconds to print:</p>
+<pre><code>F-7
+|#|
+L-J
+</code></pre>
+<p>This larger mainboard has a lot of damaged traces:</p>
+<pre><code>..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........
+</code></pre>
+<p>After deducing the shapes of as many traces as possible, this resulting mainboard would take <code><em>1853455</em></code> microseconds to print:</p>
+<pre><code>F7F-.....7
+|||F..|L..
+..||FJL-..
+...LJF-..J
+L..7#L..-7
+F..JF-.F7|
+|F7#L..|||
+|||F...JLJ
+||||..---7
+LJLJL----J
+</code></pre>
+<p>Deduce the shapes of as many damaged traces as you can on the soft serve machine's mainboard. <em>How many microseconds would it take to print a partially-repaired mainboard with as many traces as you can deduce?</em></p>
+</article>
+<p>To play, please identify yourself via one of these services:</p>
+<p><a href="/auth/github">[GitHub]</a> <a href="/auth/google">[Google]</a> <a href="/auth/twitter">[Twitter]</a> <a href="/auth/reddit">[Reddit]</a> <span class="quiet">- <a href="/2026/about#faq_auth">[How Does Auth Work?]</a></span></p>
+</main>
+
+<!-- ga -->
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-69522494-1', 'auto');
+ga('set', 'anonymizeIp', true);
+ga('send', 'pageview');
+</script>
+<!-- /ga -->
+</body>
+</html>

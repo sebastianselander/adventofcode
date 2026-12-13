@@ -1,3 +1,14 @@
-Seed: abcde
-Password start: 60
-Password length: 8
+...#..
+......
+F...F.
+L..7..
+......
+...#..
+
+
+F-7#F7
+L.....
+F..JF.
+L..7..
+F.....
+L-J#LJ
